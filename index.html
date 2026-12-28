@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Database — Data Ko Table Mein Mehfooz Aur Asan Search</title>
+<meta name="description" content="Computer Database: data ko table mein mehfooz aur asan search. Database, table, primary key, SQL, MySQL, SQLite — demo table aur quiz ke saath.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0d1420;color:#e8eef8;line-height:1.55}
+header{background:#0a1020;border-bottom:1px solid #22345c;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:9}
+.logo{font-weight:900;font-size:21px}.logo span{color:#38e1c6}nav a{color:#e8eef8;text-decoration:none;margin-left:16px;font-weight:700}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 50px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;background:radial-gradient(700px 320px at 15% 0%,#123a5c,transparent),linear-gradient(135deg,#0f1f3d,#0a3d4d);border:1px solid #22345c;border-radius:22px;padding:36px 30px}
+.hero h1{margin:0 0 12px;font-size:clamp(27px,4.6vw,43px);line-height:1.18}.hero p{font-size:18px;color:#b9c8e4}.hero img{width:100%;height:320px;object-fit:cover;border-radius:16px;border:1px solid #2a4a7a}
+.badge{display:inline-block;background:#ffffff14;border:1px solid #ffffff33;padding:5px 12px;border-radius:999px;font-weight:700;margin:0 6px 8px 0}
+section{background:#121c30;border:1px solid #22345c;border-radius:20px;padding:26px;margin:20px 0}h2{margin-top:0;font-size:28px}
+.note{background:#2a2107;border:1px solid #8a6d1a;color:#ffe9a8;border-radius:13px;padding:15px 17px;margin:18px 0;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{border:1px solid #22345c;border-radius:16px;overflow:hidden;background:#0d1628}.card img{width:100%;height:135px;object-fit:cover;display:block}.card div{padding:15px}.card h3{margin:0 0 6px}.card p{margin:0;color:#b9c8e4}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}.sum{background:#0d1628;border:1px solid #22345c;border-radius:14px;padding:16px;text-align:center}.sum b{font-size:27px;display:block;color:#38e1c6}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:11px;align-items:end}label{font-weight:800;font-size:14px}input,select{width:100%;padding:11px;border:1px solid #2a4a7a;border-radius:10px;font:inherit;margin-top:4px;background:#0d1420;color:#e8eef8}
+button{border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#0a6ebd,#00a896);color:#fff}.grey{background:#22345c;color:#e8eef8}.danger{background:#b42318}.small{padding:6px 11px;font-size:13px}
+.tools{display:grid;grid-template-columns:2fr 1fr auto;gap:11px;margin:16px 0;align-items:end}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{padding:10px;border-bottom:1px solid #22345c;text-align:left}th{background:#0a3d4d;color:#fff}
+.sql{background:#0a0f1c;border:1px solid #22345c;border-radius:14px;padding:17px;margin:13px 0}.sql h3{margin:0 0 8px}.sql pre{background:#05080f;border-radius:10px;padding:14px;overflow-x:auto;color:#7dffc4;font-size:15px;margin:0 0 11px}
+.quiz-q{border:1px solid #22345c;border-radius:14px;padding:17px;margin:13px 0}.quiz-q h3{margin:0 0 10px}.quiz-q label{display:block;padding:8px 11px;border-radius:9px;cursor:pointer;font-weight:600}.quiz-q label:hover{background:#16233d}.quiz-q input{width:auto}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{background:#0d1628;border:1px solid #22345c;border-radius:15px;padding:18px}.step b{font-size:25px;display:block;color:#38e1c6}.step p{color:#b9c8e4}
+footer{text-align:center;color:#8fa3c4;padding:24px}
+@media(max-width:900px){.grid,.road{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid,.road,.form,.tools{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}nav a{margin:0 12px 0 0}.hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🗄️ Computer <span>Database</span></div><nav><a href="#topics">Topics</a><a href="#demo">Demo Table</a><a href="#sql">SQL</a><a href="#quiz">Quiz</a><a href="#roadmap">Roadmap</a></nav></header>
+<main class="wrap">
+<div class="hero"><div><h1>Computer Database — data ko table mein mehfooz aur asan search</h1><p>School ke students hon, shop ke customers ya office ka record — database data ko mehfooz rakhta hai aur seconds mein dhund deta hai. Asaan Roman Urdu mein seekhein, demo table par practice karein.</p><span class="badge">🗄️ Database</span><span class="badge">📋 Table / Row / Column</span><span class="badge">🔑 Primary Key</span><span class="badge">💻 SQL</span><p><a href="#demo"><button>▶ Demo Table Try Karein</button></a> <a href="#quiz"><button class="grey">Quiz Dein</button></a></p></div><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80" alt="Database servers"></div>
+<div class="note">ℹ️ Note: Ye sample / taleemi website hai. Neeche wala demo table sirf isi browser mein chalta hai aur data sirf isi browser ke localStorage mein save hota hai. <b>Asal data (asal naam, mobile number, CNIC waghera) is public sample mein na dalein.</b></div>
+<section id="topics"><h2>📚 Topics</h2><div class="grid" id="topicGrid"></div></section>
+<section id="demo"><h2>🗄️ Demo Database Table — <span style="color:#38e1c6">records</span></h2><p>Record add karein, search karein, category filter lagayein — bilkul asal database ki tarah, lekin sirf practice ke liye:</p>
+<div class="summary"><div class="sum"><b id="sTotal">0</b>Total Records</div><div class="sum"><b id="sShown">0</b>Dikhai De Rahe</div><div class="sum"><b id="sCats">0</b>Categories</div></div>
+<form id="addForm" class="form">
+<label>Naam (Name) *<input id="rName" required placeholder="e.g. Sample Student"></label>
+<label>Category<select id="rCat"><option>Student</option><option>Customer</option><option>Employee</option><option>Product</option></select></label>
+<label>Sheher (City)<input id="rCity" placeholder="e.g. Lahore"></label>
+<button type="submit">➕ Record Add Karein</button></form>
+<div class="tools"><input id="q" placeholder="🔍 Search karein naam ya sheher se…" aria-label="Search records">
+<select id="filterCat" aria-label="Filter by category"><option value="">Sab Categories</option><option>Student</option><option>Customer</option><option>Employee</option><option>Product</option></select>
+<button class="grey" id="csvBtn">⬇ Export CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>ID 🔑</th><th>Naam</th><th>Category</th><th>Sheher</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" style="display:none;font-weight:700">Koi record nahi mila. Search/filter badlein ya upar se record add karein.</p></section>
+<section id="sql"><h2>💻 SQL Examples — Copy Karke Practice Karein</h2><p>SQL wo zuban hai jis se database se baat hoti hai. Chaar sab se aham commands:</p><div id="sqlBox"></div></section>
+<section id="quiz"><h2>🧠 Quiz — 5 Sawal</h2><p>Har sawal ka ek jawab chunein, phir <b>Score Check Karein</b> dabayein:</p><div id="quizBox"></div>
+<p><button onclick="checkQuiz()">✅ Score Check Karein</button> <button class="grey" onclick="resetQuiz()">🔄 Dobara Try Karein</button></p>
+<p id="quizResult" style="font-weight:900;font-size:19px"></p></section>
+<section id="roadmap"><h2>🗺️ Seekhne Ka Roadmap</h2><div class="road">
+<div class="step"><b>1️⃣</b><h3>Bunyadi Concepts</h3><p>Database, table, row, column aur primary key samjhein — is page ke topics se shuru karein.</p></div>
+<div class="step"><b>2️⃣</b><h3>SQL Seekhein</h3><p>SELECT, INSERT, UPDATE, DELETE ki practice karein. Roz 4–5 queries khud likhein.</p></div>
+<div class="step"><b>3️⃣</b><h3>MySQL / SQLite</h3><p>Apne computer par SQLite ya MySQL laga kar chhota sa project banayein — jaise students ya shop ka record.</p></div>
+<div class="step"><b>4️⃣</b><h3>Project + Backup/Security</h3><p>Asal project mein backup aur password/security ka khayal rakhein. Phir web/app ke saath database jorna seekhein.</p></div></div></section>
+</main>
+<footer>Computer Database — data ko table mein mehfooz aur asan search.<br>Sample demo: data sirf isi browser ke localStorage mein save hota hai, asal data na dalein.</footer>
+<script>
+var FALLBACK='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80';
+var IMG=function(id){return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=800&q=80'};
+var topics=[
+['🗄️ Database Kya Hai?','Data ko tartib se mehfooz rakhne ka nizam, taake zaroorat par foran mil jaye — jaise school, bank aur shop ka record.',IMG('photo-1544197150-b99a580bb7a8')],
+['📋 Table / Row / Column','Table mein data rows (har record) aur columns (naam, sheher waghera) ki shakal mein hota hai, bilkul register ki tarah.',IMG('photo-1551288049-bebda4e38f71')],
+['🔑 Primary Key','Har record ki alag pehchan wala number (ID) — do records ki ID ek jaisi nahi hoti.',IMG('photo-1563013544-824ae1b704d3')],
+['💻 SQL','Database se baat karne ki zuban: SELECT se data nikalein, INSERT se dalein, UPDATE/DELETE se badlein.',IMG('photo-1461749280684-dccba630e2f6')],
+['🐬 MySQL','Websites ke liye mashhoor muft database system — bari websites bhi istemal karti hain.',IMG('photo-1558494949-ef010cbdcc31')],
+['📱 SQLite','Chhota sa database jo ek file mein hota hai — mobile apps mein aam istemal hota hai.',IMG('photo-1512941937669-90a1b58e7e9c')],
+['💾 Backup','Data ki doosri copy mehfooz rakhna, taake computer kharab ho to record zaya na ho.',IMG('photo-1597852074816-d933c7d2b988')],
+['🛡️ Security','Password, ijazat (permissions) aur ehtiyat se data ko ghair logon se bachana.',IMG('photo-1563986768609-322da13575f3')]];
+document.getElementById('topicGrid').innerHTML=topics.map(function(t){return '<div class="card"><img src="'+t[2]+'" alt="'+t[0]+'" loading="lazy" onerror="this.onerror=null;this.src=\''+FALLBACK+'\'"><div><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div></div>'}).join('');
+var KEY='computerDatabaseDemoV1';
+var samples=[
+{id:1,name:'Sample Student A',cat:'Student',city:'Lahore'},
+{id:2,name:'Sample Customer B',cat:'Customer',city:'Karachi'},
+{id:3,name:'Sample Employee C',cat:'Employee',city:'Islamabad'},
+{id:4,name:'Sample Product D',cat:'Product',city:'Faisalabad'},
+{id:5,name:'Sample Student E',cat:'Student',city:'Multan'}];
+var recs;try{recs=JSON.parse(localStorage.getItem(KEY))||samples.slice()}catch(e){recs=samples.slice()}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(recs))}catch(e){}}
+function visible(){var q=$('q').value.trim().toLowerCase(),c=$('filterCat').value;
+ return recs.filter(function(r){return(!c||r.cat===c)&&(!q||r.name.toLowerCase().includes(q)||(r.city||'').toLowerCase().includes(q))})}
+function render(){
+ var list=visible();
+ $('sTotal').textContent=recs.length;
+ $('sShown').textContent=list.length;
+ $('sCats').textContent=[...new Set(recs.map(function(r){return r.cat}))].length;
+ $('empty').style.display=list.length?'none':'block';
+ $('rows').innerHTML=list.map(function(r){return '<tr><td>'+r.id+'</td><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.cat)+'</td><td>'+esc(r.city||'—')+'</td><td><button class="small danger" onclick="delRec('+r.id+')">Delete</button></td></tr>'}).join('');}
+window.delRec=function(id){recs=recs.filter(function(r){return r.id!==id});save();render();};
+$('addForm').onsubmit=function(ev){ev.preventDefault();
+ var name=$('rName').value.trim();if(!name){alert('Naam likhein.');return}
+ var nextId=recs.length?Math.max.apply(null,recs.map(function(r){return r.id}))+1:1;
+ recs.push({id:nextId,name:name,cat:$('rCat').value,city:$('rCity').value.trim()});
+ save();$('rName').value='';$('rCity').value='';render();};
+$('q').addEventListener('input',render);
+$('filterCat').addEventListener('change',render);
+$('csvBtn').onclick=function(){
+ var rows=[['ID','Naam','Category','Sheher']].concat(visible().map(function(r){return[r.id,r.name,r.cat,r.city]}));
+ var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='records.csv';a.click();URL.revokeObjectURL(a.href);};
+var sqls=[
+['🔍 SELECT — Data Nikalna','SELECT * FROM records WHERE city = \'Lahore\';','Lahore ke tamam records dikhao. * ka matlab hai sab columns.'],
+['➕ INSERT — Naya Record Dalna',"INSERT INTO records (name, category, city) VALUES ('Sample Student', 'Student', 'Lahore');",'Table mein naya record shamil karo.'],
+['✏️ UPDATE — Record Badalna',"UPDATE records SET city = 'Karachi' WHERE id = 1;",'ID 1 wale record ka sheher Karachi kar do. WHERE lazmi hai warna sab badal jayenge!'],
+['🗑️ DELETE — Record Hatana','DELETE FROM records WHERE id = 1;','ID 1 wala record delete karo. WHERE ke baghair poori table khaali ho sakti hai — ehtiyat!']];
+document.getElementById('sqlBox').innerHTML=sqls.map(function(s,i){return '<div class="sql"><h3>'+s[0]+'</h3><pre>'+esc(s[1])+'</pre><p style="color:#b9c8e4;margin:0 0 11px">'+s[2]+'</p><button class="small grey" onclick="copySQL('+i+',this)">📋 SQL Copy Karein</button></div>'}).join('');
+window.copySQL=function(i,btn){var txt=sqls[i][1];
+ function done(){btn.textContent='✅ Copy Ho Gaya!';setTimeout(function(){btn.textContent='📋 SQL Copy Karein'},2000)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){alert(txt)})}else{alert(txt)}};
+var quiz=[
+{q:'Database mein ek record ko kya kehte hain?',opts:['Column','Row','Table','File'],ans:1},
+{q:'Primary Key ka kaam kya hai?',opts:['Data delete karna','Har record ki alag pehchan','Internet chalana','Photo lagana'],ans:1},
+{q:'Data nikalne ke liye konsi SQL command hai?',opts:['INSERT','DELETE','SELECT','UPDATE'],ans:2},
+{q:'SQLite aam tor par kahan istemal hota hai?',opts:['Mobile apps mein','Sirf bankon mein','Printer mein','TV mein'],ans:0},
+{q:'Backup kyun zaroori hai?',opts:['Computer tez hota hai','Data zaya honay se bachta hai','Internet muft milta hai','Screen bari hoti hai'],ans:1}];
+document.getElementById('quizBox').innerHTML=quiz.map(function(item,qi){return '<div class="quiz-q"><h3>Sawal '+(qi+1)+': '+item.q+'</h3>'+item.opts.map(function(o,oi){return '<label><input type="radio" name="q'+qi+'" value="'+oi+'"> '+o+'</label>'}).join('')+'</div>'}).join('');
+window.checkQuiz=function(){var score=0,unanswered=0;
+ quiz.forEach(function(item,qi){var sel=document.querySelector('input[name="q'+qi+'"]:checked');if(!sel){unanswered++}else if(+sel.value===item.ans){score++}});
+ var msg='🎯 Aap ka score: '+score+' / '+quiz.length;
+ if(unanswered)msg+=' ('+unanswered+' sawal ka jawab nahi diya gaya)';
+ msg+=score===5?' — Zabardast! Sab jawab durust hain. 🏆':(score>=3?' — Acha hai! Thori si mazeed practice karein. 👍':' — Koi baat nahi, upar topics parh kar dobara try karein. 📚');
+ document.getElementById('quizResult').textContent=msg;};
+window.resetQuiz=function(){document.querySelectorAll('#quizBox input[type=radio]').forEach(function(r){r.checked=false});document.getElementById('quizResult').textContent='';};
+render();
+</script>
+</body>
+</html>
